@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kawaii Templates Shop ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #FFE5D9 0%, #FFD4B8 25%, #FFB8C6 50%, #FFC7E0 75%, #FFE8CC 100%);
+            min-height: 100vh;
+        }
+        
+        /* Header / Navigation */
+        .header {
+            background: linear-gradient(135deg, #FF9A76 0%, #FFB88C 50%, #FFAD87 100%);
+            padding: 20px 0;
+            box-shadow: 0 5px 20px rgba(255, 154, 118, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .logo {
+            font-size: 32px;
+            color: white;
+            font-weight: 800;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: transform 0.3s;
+            padding: 8px 15px;
+            border-radius: 10px;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .language-selector {
+            display: flex;
+            gap: 10px;
+            background: white;
+            padding: 8px;
+            border-radius: 15px;
+        }
+        
+        .lang-btn {
+            background: transparent;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s;
+            color: #FF8C69;
+            font-weight: bold;
+        }
+        
+        .lang-btn:hover {
+            background: #FFE5D9;
+        }
+        
+        .lang-btn.active {
+            background: #FF8C69;
+            color: white;
+        }
+        
+        .cart-button {
+            background: white;
+            color: #FF8C69;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .cart-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cart-count {
+            background: #FF8C69;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #FFE5D9, #FFF0E0);
+            padding: 80px 30px;
+            text-align: center;
+            border-bottom: 5px solid #FFB88C;
+        }
+        
+        .hero-title {
+            font-size: 64px;
+            color: #FF8C69;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0 #FFE5D9;
+            font-weight: 800;
+        }
+        
+        .hero-subtitle {
+            font-size: 24px;
+            color: #FFB88C;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .hero-description {
+            font-size: 18px;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: 3px solid #FFB88C;
+            padding: 12px 30px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-family: inherit;
+            color: #FF8C69;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #FF8C69;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 140, 105, 0.4);
+        }
+        
+        /* Products Grid */
+        .products-container {
+            max-width: 1400px;
+            margin: 0 auto 60px;
+            padding: 0 30px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 140, 105, 0.25);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 140, 105, 0.35);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #FFE5D9, #FFF0E0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            border-bottom: 3px solid #FFB88C;
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-category {
+            display: inline-block;
+            background: #FFE5D9;
+            color: #FF8C69;
+            padding: 6px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+        
+        .product-title {
+            font-size: 24px;
+            color: #FF8C69;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        
+        .product-description {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .product-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .product-features li {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .product-features li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+        }
+        
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px dashed #FFE5D9;
+            padding-top: 20px;
+        }
+        
+        .product-price {
+            font-size: 32px;
+            color: #FF8C69;
+            font-weight: bold;
+        }
+        
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, #FF8C69, #FFB88C);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        .add-to-cart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 140, 105, 0.5);
+        }
+        
+        .add-to-cart-btn:active {
+            transform: scale(0.98);
+        }
+        
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .cart-modal.active {
+            display: flex;
+        }
+        
+        .cart-content {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close-cart {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #FF8C69;
+            background: #FFE5D9;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .close-cart:hover {
+            background: #FF8C69;
+            color: white;
+            transform: rotate(90deg);
+        }
+        
+        .cart-title {
+            font-size: 36px;
+            color: #FF8C69;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 800;
+        }
+        
+        .cart-item {
+            background: #FFF0E0;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-item-info {
+            flex-grow: 1;
+        }
+        
+        .cart-item-title {
+            font-size: 18px;
+            color: #FF8C69;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            font-size: 20px;
+            color: #FFB88C;
+            font-weight: bold;
+        }
+        
+        .remove-item {
+            background: #FF8C69;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+        
+        .remove-item:hover {
+            background: #FF7A52;
+            transform: scale(1.05);
+        }
+        
+        .cart-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+            font-size: 18px;
+        }
+        
+        .cart-total {
+            background: linear-gradient(135deg, #FFE5D9, #FFF0E0);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .cart-total-label {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .cart-total-amount {
+            font-size: 40px;
+            color: #FF8C69;
+            font-weight: bold;
+        }
+        
+        .checkout-btn {
+            background: linear-gradient(135deg, #FF8C69, #FFB88C);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+        
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 140, 105, 0.5);
+        }
+        
+        .checkout-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #FF9A76 0%, #FFB88C 100%);
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .footer-link:hover {
+            text-decoration: underline;
+            transform: translateY(-2px);
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 3000;
+            display: none;
+            animation: slideIn 0.5s;
+        }
+        
+        .notification.show {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 42px;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-container {
+                justify-content: center;
+            }
+            
+            .logo {
+                font-size: 24px;
+            }
+            
+            .notification {
+                right: 10px;
+                left: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="nav-container">
+            <div class="logo">
+                🌸 <span data-translate="shopName">Kawaii Templates</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link" data-translate="navHome">Inicio</a>
+                <a href="#productos" class="nav-link" data-translate="navProducts">Productos</a>
+                <a href="#" class="nav-link" data-translate="navAbout">Sobre mí</a>
+                <div class="language-selector">
+                    <button class="lang-btn active" onclick="changeLanguage('es')">🇪🇸 ES</button>
+                    <button class="lang-btn" onclick="changeLanguage('fr')">🇫🇷 FR</button>
+                    <button class="lang-btn" onclick="changeLanguage('en')">🇬🇧 EN</button>
+                </div>
+                <button class="cart-button" onclick="toggleCart()">
+                    🛒 <span data-translate="cart">Carrito</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-title" data-translate="heroTitle">✨ Templates Súper Kawaii ✨</div>
+        <div class="hero-subtitle" data-translate="heroSubtitle">🌸 Diseños adorables para organizar tu vida 🌸</div>
+        <div class="hero-description" data-translate="heroDescription">
+            Descubre nuestra colección de templates digitales perfectos para planificar, 
+            organizar y hacer tu día más lindo. Descarga inmediata, 100% editables y 
+            listos para usar. ¡Dale vida a tus proyectos con estilo kawaii!
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section" id="productos">
+        <button class="filter-btn active" onclick="filterProducts('all')" data-translate="filterAll">✨ Todos</button>
+        <button class="filter-btn" onclick="filterProducts('planner')" data-translate="filterPlanner">📅 Planificadores</button>
+        <button class="filter-btn" onclick="filterProducts('list')" data-translate="filterList">📝 Listas</button>
+        <button class="filter-btn" onclick="filterProducts('journal')" data-translate="filterJournal">📖 Diarios</button>
+        <button class="filter-btn" onclick="filterProducts('tracker')" data-translate="filterTracker">📊 Trackers</button>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-container">
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="close-cart" onclick="toggleCart()">×</div>
+            <div class="cart-title">🛒 <span data-translate="myCart">Mi Carrito</span></div>
+            <div id="cartItems"></div>
+            <div id="cartTotal"></div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span data-translate="notification">✨ ¡Producto añadido al carrito!</span>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-title" data-translate="footerTitle">🌸 Gracias por visitar mi tienda 🌸</div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Instagram</a>
+                <a href="#" class="footer-link">Pinterest</a>
+                <a href="#" class="footer-link" data-translate="footerContact">Contacto</a>
+                <a href="#" class="footer-link" data-translate="footerTerms">Términos y Condiciones</a>
+            </div>
+            <p style="margin-top: 20px; opacity: 0.8;" data-translate="footerCopyright">
+                © 2024 Kawaii Templates. Todos los derechos reservados. ✨
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Translations
+        const translations = {
+            es: {
+                shopName: "Kawaii Templates",
+                navHome: "Inicio",
+                navProducts: "Productos",
+                navAbout: "Sobre mí",
+                cart: "Carrito",
+                heroTitle: "✨ Templates Súper Kawaii ✨",
+                heroSubtitle: "🌸 Diseños adorables para organizar tu vida 🌸",
+                heroDescription: "Descubre nuestra colección de templates digitales perfectos para planificar, organizar y hacer tu día más lindo. Descarga inmediata, 100% editables y listos para usar. ¡Dale vida a tus proyectos con estilo kawaii!",
+                filterAll: "✨ Todos",
+                filterPlanner: "📅 Planificadores",
+                filterList: "📝 Listas",
+                filterJournal: "📖 Diarios",
+                filterTracker: "📊 Trackers",
+                myCart: "Mi Carrito",
+                notification: "✨ ¡Producto añadido al carrito!",
+                footerTitle: "🌸 Gracias por visitar mi tienda 🌸",
+                footerContact: "Contacto",
+                footerTerms: "Términos y Condiciones",
+                footerCopyright: "© 2024 Kawaii Templates. Todos los derechos reservados. ✨",
+                addToCart: "Añadir 🛒",
+                remove: "Eliminar",
+                total: "Total:",
+                checkout: "💳 Proceder al Pago",
+                emptyCart: "🛒 Tu carrito está vacío<br>¡Añade algunos templates kawaii!",
+                thankYou: "¡Gracias por tu compra! 🌸",
+                checkoutMessage: "En una tienda real, aquí se procesaría el pago y se enviarían los enlaces de descarga a tu email.\n\n✨ ¡Disfruta tus templates kawaii!"
+            },
+            fr: {
+                shopName: "Templates Kawaii",
+                navHome: "Accueil",
+                navProducts: "Produits",
+                navAbout: "À propos",
+                cart: "Panier",
+                heroTitle: "✨ Templates Super Kawaii ✨",
+                heroSubtitle: "🌸 Des designs adorables pour organiser votre vie 🌸",
+                heroDescription: "Découvrez notre collection de templates numériques parfaits pour planifier, organiser et embellir votre quotidien. Téléchargement immédiat, 100% modifiables et prêts à utiliser. Donnez vie à vos projets avec un style kawaii !",
+                filterAll: "✨ Tous",
+                filterPlanner: "📅 Planificateurs",
+                filterList: "📝 Listes",
+                filterJournal: "📖 Journaux",
+                filterTracker: "📊 Trackers",
+                myCart: "Mon Panier",
+                notification: "✨ Produit ajouté au panier !",
+                footerTitle: "🌸 Merci de visiter ma boutique 🌸",
+                footerContact: "Contact",
+                footerTerms: "Termes et Conditions",
+                footerCopyright: "© 2024 Kawaii Templates. Tous droits réservés. ✨",
+                addToCart: "Ajouter 🛒",
+                remove: "Retirer",
+                total: "Total :",
+                checkout: "💳 Procéder au Paiement",
+                emptyCart: "🛒 Votre panier est vide<br>Ajoutez des templates kawaii !",
+                thankYou: "Merci pour votre achat ! 🌸",
+                checkoutMessage: "Dans une vraie boutique, le paiement serait traité ici et les liens de téléchargement seraient envoyés à votre email.\n\n✨ Profitez de vos templates kawaii !"
+            },
+            en: {
+                shopName: "Kawaii Templates",
+                navHome: "Home",
+                navProducts: "Products",
+                navAbout: "About",
+                cart: "Cart",
+                heroTitle: "✨ Super Kawaii Templates ✨",
+                heroSubtitle: "🌸 Adorable designs to organize your life 🌸",
+                heroDescription: "Discover our collection of digital templates perfect for planning, organizing, and making your day prettier. Instant download, 100% editable and ready to use. Bring your projects to life with kawaii style!",
+                filterAll: "✨ All",
+                filterPlanner: "📅 Planners",
+                filterList: "📝 Lists",
+                filterJournal: "📖 Journals",
+                filterTracker: "📊 Trackers",
+                myCart: "My Cart",
+                notification: "✨ Product added to cart!",
+                footerTitle: "🌸 Thank you for visiting my shop 🌸",
+                footerContact: "Contact",
+                footerTerms: "Terms and Conditions",
+                footerCopyright: "© 2024 Kawaii Templates. All rights reserved. ✨",
+                addToCart: "Add 🛒",
+                remove: "Remove",
+                total: "Total:",
+                checkout: "💳 Proceed to Checkout",
+                emptyCart: "🛒 Your cart is empty<br>Add some kawaii templates!",
+                thankYou: "Thank you for your purchase! 🌸",
+                checkoutMessage: "In a real store, the payment would be processed here and download links would be sent to your email.\n\n✨ Enjoy your kawaii templates!"
+            }
+        };
+
+        // Products Database with translations
+        const productsData = {
+            es: [
+                {
+                    id: 1,
+                    title: "Planificador Semanal Kawaii",
+                    category: "planner",
+                    categoryLabel: "Planificador",
+                    description: "Organiza tu semana de forma adorable con este planificador completo.",
+                    emoji: "📅",
+                    price: 4.99,
+                    features: [
+                        "7 días completamente personalizables",
+                        "Sección de notas y objetivos",
+                        "Diseño colorido y motivador",
+                        "Formato digital descargable"
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "Lista de Tareas Kawaii",
+                    category: "list",
+                    categoryLabel: "Lista",
+                    description: "Completa tus tareas diarias con estilo y motivación.",
+                    emoji: "✅",
+                    price: 3.99,
+                    features: [
+                        "Secciones de prioridades",
+                        "Checkbox adorables",
+                        "Mensajes motivacionales",
+                        "Perfecto para imprimir o usar digital"
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "Diario Personal Mágico",
+                    category: "journal",
+                    categoryLabel: "Diario",
+                    description: "Escribe tus pensamientos en este diario lleno de magia.",
+                    emoji: "📖",
+                    price: 5.99,
+                    features: [
+                        "Seguimiento de emociones",
+                        "Sección de gratitud",
+                        "Espacio para reflexiones",
+                        "Diseño inspirador"
+                    ]
+                },
+                {
+                    id: 4,
+                    title: "Tracker de Hábitos",
+                    category: "tracker",
+                    categoryLabel: "Tracker",
+                    description: "Sigue tus hábitos y metas de manera visual y divertida.",
+                    emoji: "📊",
+                    price: 4.49,
+                    features: [
+                        "30 días de seguimiento",
+                        "Gráficos visuales kawaii",
+                        "Múltiples hábitos",
+                        "Motivación diaria"
+                    ]
+                },
+                {
+                    id: 5,
+                    title: "Planificador Mensual",
+                    category: "planner",
+                    categoryLabel: "Planificador",
+                    description: "Vista completa de tu mes con diseño adorable.",
+                    emoji: "🗓️",
+                    price: 5.49,
+                    features: [
+                        "Calendario mensual completo",
+                        "Espacio para eventos",
+                        "Notas importantes",
+                        "Colores pastel relajantes"
+                    ]
+                },
+                {
+                    id: 6,
+                    title: "Lista de Compras Kawaii",
+                    category: "list",
+                    categoryLabel: "Lista",
+                    description: "Haz tus compras más divertidas con esta lista adorable.",
+                    emoji: "🛍️",
+                    price: 2.99,
+                    features: [
+                        "Categorías organizadas",
+                        "Diseño colorido",
+                        "Fácil de usar",
+                        "Formato imprimible"
+                    ]
+                }
+            ],
+            fr: [
+                {
+                    id: 1,
+                    title: "Planificateur Hebdomadaire Kawaii",
+                    category: "planner",
+                    categoryLabel: "Planificateur",
+                    description: "Organisez votre semaine de manière adorable avec ce planificateur complet.",
+                    emoji: "📅",
+                    price: 4.99,
+                    features: [
+                        "7 jours entièrement personnalisables",
+                        "Section notes et objectifs",
+                        "Design coloré et motivant",
+                        "Format numérique téléchargeable"
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "Liste de Tâches Kawaii",
+                    category: "list",
+                    categoryLabel: "Liste",
+                    description: "Accomplissez vos tâches quotidiennes avec style et motivation.",
+                    emoji: "✅",
+                    price: 3.99,
+                    features: [
+                        "Sections de priorités",
+                        "Cases à cocher adorables",
+                        "Messages motivants",
+                        "Parfait pour imprimer ou utiliser numériquement"
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "Journal Personnel Magique",
+                    category: "journal",
+                    categoryLabel: "Journal",
+                    description: "Écrivez vos pensées dans ce journal plein de magie.",
+                    emoji: "📖",
+                    price: 5.99,
+                    features: [
+                        "Suivi des émotions",
+                        "Section gratitude",
+                        "Espace pour réflexions",
+                        "Design inspirant"
+                    ]
+                },
+                {
+                    id: 4,
+                    title: "Tracker d'Habitudes",
+                    category: "tracker",
+                    categoryLabel: "Tracker",
+                    description: "Suivez vos habitudes et objectifs de manière visuelle et amusante.",
+                    emoji: "📊",
+                    price: 4.49,
+                    features: [
+                        "30 jours de suivi",
+                        "Graphiques visuels kawaii",
+                        "Multiples habitudes",
+                        "Motivation quotidienne"
+                    ]
+                },
+                {
+                    id: 5,
+                    title: "Planificateur Mensuel",
+                    category: "planner",
+                    categoryLabel: "Planificateur",
+                    description: "Vue complète de votre mois avec un design adorable.",
+                    emoji: "🗓️",
+                    price: 5.49,
+                    features: [
+                        "Calendrier mensuel complet",
+                        "Espace pour événements",
+                        "Notes importantes",
+                        "Couleurs pastel relaxantes"
+                    ]
+                },
+                {
+                    id: 6,
+                    title: "Liste de Courses Kawaii",
+                    category: "list",
+                    categoryLabel: "Liste",
+                    description: "Rendez vos courses plus amusantes avec cette liste adorable.",
+                    emoji: "🛍️",
+                    price: 2.99,
+                    features: [
+                        "Catégories organisées",
+                        "Design coloré",
+                        "Facile à utiliser",
+                        "Format imprimable"
+                    ]
+                }
+            ],
+            en: [
+                {
+                    id: 1,
+                    title: "Kawaii Weekly Planner",
+                    category: "planner",
+                    categoryLabel: "Planner",
+                    description: "Organize your week adorably with this complete planner.",
+                    emoji: "📅",
+                    price: 4.99,
+                    features: [
+                        "7 fully customizable days",
+                        "Notes and goals section",
+                        "Colorful and motivating design",
+                        "Downloadable digital format"
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "Kawaii To-Do List",
+                    category: "list",
+                    categoryLabel: "List",
+                    description: "Complete your daily tasks with style and motivation.",
+                    emoji: "✅",
+                    price: 3.99,
+                    features: [
+                        "Priority sections",
+                        "Adorable checkboxes",
+                        "Motivational messages",
+                        "Perfect for printing or digital use"
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "Magical Personal Journal",
+                    category: "journal",
+                    categoryLabel: "Journal",
+                    description: "Write your thoughts in this magical journal.",
+                    emoji: "📖",
+                    price: 5.99,
+                    features: [
+                        "Emotion tracking",
+                        "Gratitude section",
+                        "Space for reflections",
+                        "Inspiring design"
+                    ]
+                },
+                {
+                    id: 4,
+                    title: "Habit Tracker",
+                    category: "tracker",
+                    categoryLabel: "Tracker",
+                    description: "Track your habits and goals in a visual and fun way.",
+                    emoji: "📊",
+                    price: 4.49,
+                    features: [
+                        "30 days of tracking",
+                        "Kawaii visual graphics",
+                        "Multiple habits",
+                        "Daily motivation"
+                    ]
+                },
+                {
+                    id: 5,
+                    title: "Monthly Planner",
+                    category: "planner",
+                    categoryLabel: "Planner",
+                    description: "Complete view of your month with adorable design.",
+                    emoji: "🗓️",
+                    price: 5.49,
+                    features: [
+                        "Full monthly calendar",
+                        "Space for events",
+                        "Important notes",
+                        "Relaxing pastel colors"
+                    ]
+                },
+                {
+                    id: 6,
+                    title: "Kawaii Shopping List",
+                    category: "list",
+                    categoryLabel: "List",
+                    description: "Make your shopping more fun with this adorable list.",
+                    emoji: "🛍️",
+                    price: 2.99,
+                    features: [
+                        "Organized categories",
+                        "Colorful design",
+                        "Easy to use",
+                        "Printable format"
+                    ]
+                }
+            ]
+        };
+
+        let cart = [];
+        let currentFilter = 'all';
+        let currentLang = 'es';
+
+        // Initialize
+        displayProducts(productsData[currentLang]);
+        updateCartCount();
+
+        // Change Language
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update all text elements
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+            
+            // Update products
+            displayProducts(productsData[lang]);
+            
+            // Update cart display if open
+            if (document.getElementById('cartModal').classList.contains('active')) {
+                updateCartDisplay();
+            }
+        }
+
+        // Display Products
+        function displayProducts(products) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            const filtered = currentFilter === 'all' 
+                ? products 
+                : products.filter(p => p.category === currentFilter);
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image">${product.emoji}</div>
+                    <div class="product-info">
+                        <span class="product-category">${product.categoryLabel}</span>
+                        <div class="product-title">${product.title}</div>
+                        <div class="product-description">${product.description}</div>
+                        <ul class="product-features">
+                            ${product.features.map(f => `<li>${f}</li>`).join('')}
+                        </ul>
+                        <div class="product-footer">
+                            <div class="product-price">$${product.price.toFixed(2)}</div>
+                            <button class="add-to-cart-btn" onclick="addToCart(${product.id})">
+                                ${translations[currentLang].addToCart}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Products
+        function filterProducts(category) {
+            currentFilter = category;
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Display filtered products
+            displayProducts(productsData[currentLang]);
+        }
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = productsData[currentLang].find(p => p.id === productId);
+            if (product) {
+                cart.push(product);
+                updateCartCount();
+                updateCartDisplay();
+                showNotification();
+            }
+        }
+
+        // Remove from Cart
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        // Update Cart Count
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        // Update Cart Display
+        function updateCartDisplay() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartTotalDiv = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = `<div class="cart-empty">${translations[currentLang].emptyCart}</div>`;
+                cartTotalDiv.innerHTML = '';
+                return;
+            }
+
+            // Display items
+            cartItemsDiv.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.emoji} ${item.title}</div>
+                        <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart(${index})">${translations[currentLang].remove}</button>
+                </div>
+            `).join('');
+
+            // Calculate total
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+            cartTotalDiv.innerHTML = `
+                <div class="cart-total">
+                    <div class="cart-total-label">${translations[currentLang].total}</div>
+                    <div class="cart-total-amount">$${total.toFixed(2)}</div>
+                    <button class="checkout-btn" onclick="checkout()">
+                        ${translations[currentLang].checkout}
+                    </button>
+                </div>
+            `;
+        }
+
+        // Toggle Cart
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('active');
+            if (modal.classList.contains('active')) {
+                updateCartDisplay();
+            }
+        }
+
+        // Show Notification
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            alert(`${translations[currentLang].thankYou}\n\nTotal: $${total.toFixed(2)}\n\n${translations[currentLang].checkoutMessage}`);
+            
+            cart = [];
+            updateCartCount();
+            toggleCart();
+        }
+
+        // Close cart when clicking outside
+        document.getElementById('cartModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                toggleCart();
+            }
+        });
+    </script>
+</body>
+</html>
